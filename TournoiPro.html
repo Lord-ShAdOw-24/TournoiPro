@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TournoiPro – Organisateur de tournois</title>
+<style>:root{--bg:#0b1020;--card:#141b34;--card2:#1a2344;--line:#26305a;--tx:#eef0fb;--mu:#8f9ac0;--gold:#f5b942;--ok:#3ddc97;--photo:none;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{background:var(--bg)}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.hero{padding:44px 0 30px;background:linear-gradient(180deg,rgba(11,16,32,.35),var(--bg)),var(--photo) center/cover,radial-gradient(circle at 15% 0,#2b3d9a,transparent 62%)}
+.badge{display:inline-block;padding:4px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:99px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.05;margin:14px 0 8px;font-weight:800}
+h1 span{color:var(--gold)}
+.hero p{color:var(--mu);max-width:520px}
+#steps{display:flex;gap:12px;overflow-x:auto;padding-top:16px;padding-bottom:16px;align-items:center}
+.st{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mu);font-size:13px}
+.st i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:12px}
+.st.on{color:var(--tx)}
+.st.on i{background:var(--gold);color:#1b1500;border-color:var(--gold)}
+.st.ok i{background:var(--ok);color:#06281a;border-color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+h2{font-size:20px;margin-bottom:6px}
+h3{font-size:17px}
+.mu,small{color:var(--mu)}
+button{font:inherit;font-weight:600;background:var(--gold);color:#1b1500;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;margin:6px 6px 0 0}
+button:hover{filter:brightness(1.08)}
+button.gh{background:transparent;color:var(--tx);border:1px solid var(--line)}
+button.sm{padding:6px 10px;font-size:13px;margin:0 0 0 auto;white-space:nowrap}
+input[type=text],input[type=number]{font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus{outline:2px solid var(--gold)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.row input[type=number]{max-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.opt{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.opt.rec{border-color:var(--gold)}
+.opt em{position:absolute;top:-10px;right:12px;background:var(--gold);color:#1b1500;font-size:11px;font-style:normal;font-weight:700;padding:2px 10px;border-radius:99px}
+.nm{display:flex;gap:8px;align-items:center}
+.nm label{display:flex;gap:4px;white-space:nowrap;font-size:13px;color:var(--mu);align-items:center}
+.m{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.m .pl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m .pl.r{text-align:right}
+.pl.win{color:var(--ok);font-weight:700}
+.m input{width:62px;text-align:center;padding:6px}
+.sc{font-weight:800}
+.sc2{display:flex;gap:4px;align-items:center}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.acts button{margin:0;padding:6px 12px;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m.bye,.m.wait{display:flex;justify-content:space-between}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th{color:var(--mu);font-weight:500;text-align:left}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line)}
+td:nth-child(n+3),th:nth-child(n+3){text-align:center}
+tr.q td{background:rgba(61,220,151,.1)}
+tr.b td{background:rgba(245,185,66,.1)}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--mu)}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.pod{display:flex;gap:10px;justify-content:center;align-items:flex-end;margin:16px 0}
+.pod div{flex:1;max-width:180px;text-align:center;border-radius:14px 14px 0 0;padding:14px 8px;background:var(--card2);border:1px solid var(--line)}
+.pod .p1{background:linear-gradient(var(--gold),#b98512);color:#1b1500;padding-top:34px}
+.pod b{display:block;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--tx);color:#10152b;padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:24px 16px}
+@media(max-width:520px){.m{grid-template-columns:1fr auto}.m .pl.r{text-align:left}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<span class="badge">Organisateur de tournois</span>
+<h1>Tournoi<span>Pro</span></h1>
+<p>Chapeaux, tirage au sort, rondes à élimination suisse et phase finale. Tout est calculé pour vous.</p>
+</div>
+</header>
+<nav id="steps" class="wrap"></nav>
+<main id="app" class="wrap"></main>
+<footer>Sauvegarde automatique sur cet appareil</footer>
+<script>const KEY='tournoi_pro_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fresh=()=>({step:1,n:24,opt:null,rounds:4,names:[],seeds:[],useSeeds:true,hats:[],M:[],cur:0,bar:{},fin:null});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const nm=i=>esc(S.names[i]);
+const star=p=>S.useSeeds&&S.seeds[p]?'★ ':'';
+function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)}
+let armed=false;
+function newT(){if(!armed){armed=true;toast('Cliquez encore pour tout effacer');setTimeout(()=>armed=false,3000);return}armed=false;S=fresh();save();render()}
+
+function options(n){const o=[];for(let g=1;g<=8;g++){const q=Math.floor(8/g),lo=Math.floor(n/g),hi=Math.ceil(n/g);if(lo>q&&lo>=4&&hi<=8)o.push({g,q,r:8-q*g,lo,hi})}return o}
+
+function stats(){const T={};S.names.forEach((_,i)=>T[i]={w:0,l:0,pf:0,pa:0});S.M.forEach(m=>{if(m.w==null)return;if(m.b==null){T[m.a].w++;return}const l=m.w===m.a?m.b:m.a;T[m.w].w++;T[l].l++;T[m.a].pf+=m.sa;T[m.a].pa+=m.sb;T[m.b].pf+=m.sb;T[m.b].pa+=m.sa});return T}
+
+function rank(ids){const T=stats();const c=(a,b)=>{const A=T[a],B=T[b],ra=A.w/((A.w+A.l)||1),rb=B.w/((B.w+B.l)||1);if(ra!==rb)return rb-ra;if(A.w!==B.w)return B.w-A.w;const m=S.M.find(m=>m.w!=null&&m.b!=null&&(m.a===a&&m.b===b||m.a===b&&m.b===a));if(m)return m.w===a?-1:1;const d=B.pf-B.pa-(A.pf-A.pa);if(d)return d;const k=Math.min(a,b)+'-'+Math.max(a,b);return S.bar[k]==null?0:S.bar[k]===a?-1:1};const r=[...ids].sort(c);r.c=c;return r}
+
+function plan(){const{q,r}=S.opt;const hr=S.hats.map(h=>rank(h));const pool=rank(hr.map(x=>x[q]).filter(x=>x!=null));const Q=rank(hr.flatMap(x=>x.slice(0,q)).concat(r?pool.slice(0,r):[]));const T=[];const chk=(rk,lim)=>{for(let i=0;i<Math.min(rk.length-1,lim);i++)if(rk.c(rk[i],rk[i+1])===0&&!T.some(t=>t[0]===rk[i]&&t[1]===rk[i+1]))T.push([rk[i],rk[i+1]])};hr.forEach(x=>chk(x,q));if(r)chk(pool,r);chk(Q,7);return{hr,Q,T,rest:rank(S.names.map((_,i)=>i).filter(i=>!Q.includes(i)))}}
+
+function draw(){const{g}=S.opt,n=S.n,ids=[...Array(n).keys()],sd=S.useSeeds?shuffle(ids.filter(i=>S.seeds[i])):[],hats=Array.from({length:g},()=>[]),cap=hats.map((_,h)=>Math.floor(n/g)+(h<n%g?1:0));shuffle([...Array(g).keys()]).slice(0,sd.length).forEach((h,k)=>hats[h].push(sd[k]));shuffle(ids.filter(i=>!sd.includes(i))).forEach(p=>{const o=hats.map((_,h)=>h).filter(h=>hats[h].length<cap[h]);hats[o[Math.random()*o.length|0]].push(p)});S.hats=hats;save();render()}
+
+function startPlay(){S.M=[];S.cur=0;S.bar={};S.fin=null;S.step=5;genRound();render()}
+
+function genRound(){const r=S.cur+1,T=stats();S.hats.forEach((h,hi)=>{let list=shuffle(h).sort((a,b)=>T[b].w-T[a].w);const met=(a,b)=>S.M.some(m=>m.h===hi&&m.b!=null&&(m.a===a&&m.b===b||m.a===b&&m.b===a));if(r===S.rounds&&r>=4&&list.length%2===0){const u=list.filter(x=>T[x].l===0),z=list.filter(x=>T[x].w===0);if(u.length===1&&z.length===1)list=list.filter(x=>x!==u[0]&&x!==z[0])}let bye=null;if(list.length%2){const had=new Set(S.M.filter(m=>m.h===hi&&m.b==null).map(m=>m.a));for(let i=list.length-1;i>=0;i--)if(!had.has(list[i])){bye=list[i];break}if(bye==null)bye=list[list.length-1];list=list.filter(x=>x!==bye)}const sv=(p,st)=>{if(!p.length)return[];const a=p[0],rs=p.slice(1);const c=rs.map((x,i)=>[x,i]).sort((x,y)=>Math.abs(T[x[0]].w-T[a].w)-Math.abs(T[y[0]].w-T[a].w));for(const[x,i]of c){if(st&&met(a,x))continue;const z=sv(rs.filter((_,j)=>j!==i),st);if(z)return[[a,x],...z]}return null};(sv(list,true)||sv(list,false)).forEach(p=>S.M.push({id:S.M.length,h:hi,r,a:p[0],b:p[1],w:null}));if(bye!=null)S.M.push({id:S.M.length,h:hi,r,a:bye,b:null,w:bye})});S.cur=r;save()}
+
+function setRes(id,ff){const m=S.M[id],x=$('#a'+id).value,y=$('#b'+id).value;let a=+x,b=+y;if(ff){a=ff==='a'?0:11;b=ff==='a'?11:0}else if(x===''||y===''||a===b||a<0||b<0)return toast('Scores invalides : pas d’égalité possible');m.sa=a;m.sb=b;m.ff=ff||null;m.w=a>b?m.a:m.b;save();render()}
+
+function bar(a,b,w){S.bar[Math.min(a,b)+'-'+Math.max(a,b)]=w;save();render()}
+
+const SEM={q1:[0,4],q2:[1,5],q3:[2,6],q4:[3,7]};
+const fw=k=>{const m=S.fin.m[k];return m&&m.w!=null?m.w:null};
+function teams(k){const s=S.fin.s;if(SEM[k])return SEM[k].map(i=>s[i]);const L=x=>{const w=fw(x);if(w==null)return null;const t=teams(x);return t[0]===w?t[1]:t[0]};if(k==='s1')return[fw('q1'),fw('q2')];if(k==='s2')return[fw('q3'),fw('q4')];if(k==='t')return[L('s1'),L('s2')];return[fw('s1'),fw('s2')]}
+const lose=k=>{const w=fw(k);if(w==null)return null;const t=teams(k);return t[0]===w?t[1]:t[0]};
+function startFin(){S.fin={s:plan().Q,m:{}};S.step=6;save();render()}
+function setFin(k,ff){const t=teams(k);let a=+$('#fa'+k).value,b=+$('#fb'+k).value;if(ff){a=ff==='a'?0:3;b=ff==='a'?3:0}else if(!(Math.max(a,b)===3&&Math.min(a,b)>=0&&Math.min(a,b)<3))return toast('3 sets gagnants : un des scores doit valoir 3');S.fin.m[k]={sa:a,sb:b,ff:ff||null,w:a>b?t[0]:t[1]};save();render()}
+
+function toOpts(){const n=+$('#n').value;if(!(n>=12&&n<=48))return toast('Entrez un nombre entre 12 et 48');if(n!==S.n){S.opt=null;S.names=[];S.seeds=[]}S.n=n;S.step=2;save();render()}
+function pick(i){S.opt=options(S.n)[i];S.rounds=Math.min(4,S.opt.lo-1);S.names=Array.from({length:S.n},(_,k)=>S.names[k]||'');S.seeds=Array.from({length:S.n},(_,k)=>!!S.seeds[k]);S.step=3;save();render()}
+function toDraw(){const ns=S.names.map((x,i)=>x.trim()||'Joueur '+(i+1));if(new Set(ns.map(x=>x.toLowerCase())).size<ns.length)return toast('Deux participants ont le même nom');const k=S.useSeeds?S.seeds.filter(Boolean).length:0;if(k>S.opt.g)return toast('Maximum '+S.opt.g+' têtes de série (une par chapeau)');S.names=ns;S.hats=[];S.step=4;save();render()}
+
+const v1=()=>`<section class="card"><h2>Combien de participants ?</h2><p class="mu">Entre 12 et 48 joueurs. La plateforme vous propose ensuite les formats possibles.</p><div class="row"><input id="n" type="number" min="12" max="48" value="${S.n}"><button onclick="toOpts()">Voir les formats</button></div></section>`;
+
+function v2(){const o=options(S.n);return`<section class="card"><h2>Formats proposés pour ${S.n} joueurs</h2><p class="mu">Choisissez celui qui convient. Chaque chapeau joue des tours à élimination suisse.</p>${o.length?`<div class="grid">${o.map((x,i)=>`<div class="opt ${x.hi===8?'rec':''}">${x.hi===8?'<em>Recommandé</em>':''}<h3>${x.g} chapeau${x.g>1?'x':''}</h3><p>${x.lo===x.hi?x.hi:x.lo+' à '+x.hi} joueurs par chapeau · ${Math.min(4,x.lo-1)} tours</p><p class="mu">Qualifiés pour les quarts : ${x.q} premier${x.q>1?'s':''} de chaque chapeau${x.r?` + les ${x.r} meilleurs ${x.q+1}e`:''}</p><button onclick="pick(${i})">Choisir</button></div>`).join('')}</div>`:'<p>Aucun format disponible.</p>'}<div class="row"><button class="gh" onclick="S.step=1;render()">Retour</button></div></section>`}
+
+const v3=()=>`<section class="card"><h2>Noms des participants</h2><p class="mu">${S.n} joueurs. Un nom vide devient « Joueur n ».</p><div class="row"><label class="nm"><input type="checkbox" ${S.useSeeds?'checked':''} onchange="S.useSeeds=this.checked;render()">Têtes de série : podium du tournoi précédent (max ${S.opt.g}, répartis dans des chapeaux différents)</label></div><div class="grid">${S.names.map((x,i)=>`<div class="nm"><input type="text" placeholder="Joueur ${i+1}" value="${esc(x)}" oninput="S.names[${i}]=this.value">${S.useSeeds?`<label><input type="checkbox" ${S.seeds[i]?'checked':''} onchange="S.seeds[${i}]=this.checked">★</label>`:''}</div>`).join('')}</div><div class="row"><button class="gh" onclick="S.step=2;render()">Retour</button><button onclick="toDraw()">Valider et tirer les chapeaux</button></div></section>`;
+
+const v4=()=>S.hats.length?`<section class="card"><h2>Chapeaux tirés au sort</h2><p class="mu">Têtes de série tirées séparément, puis les autres joueurs répartis au hasard.</p><div class="grid">${S.hats.map((h,i)=>`<div class="opt"><h3>Chapeau ${i+1}</h3><p class="mu">${h.length} joueurs</p>${h.map(p=>`<div>${star(p)}${nm(p)}</div>`).join('')}</div>`).join('')}</div><div class="row"><button class="gh" onclick="draw()">Refaire le tirage</button><button onclick="startPlay()">Lancer le tour 1</button></div></section>`:`<section class="card"><h2>Tirage des chapeaux</h2><p class="mu">Deux tirages : un pour les têtes de série, un pour les autres participants.</p><div class="row"><button class="gh" onclick="S.step=3;render()">Retour</button><button onclick="draw()">Tirer au sort</button></div></section>`;
+
+function mcard(m,e){if(m.b==null)return`<div class="m bye"><b>${star(m.a)}${nm(m.a)}</b><small>Exempt · victoire</small></div>`;const mid=e?`<div class="sc2"><input id="a${m.id}" type="number" min="0" value="${m.sa??''}"><span>-</span><input id="b${m.id}" type="number" min="0" value="${m.sb??''}"></div>`:`<span class="sc">${m.sa} - ${m.sb}${m.ff?' ⚑':''}</span>`;return`<div class="m"><div class="pl ${m.w===m.a?'win':''}">${star(m.a)}${nm(m.a)}</div>${mid}<div class="pl r ${m.w===m.b?'win':''}">${star(m.b)}${nm(m.b)}</div>${e?`<div class="acts"><button onclick="setRes(${m.id})">Valider</button><button class="gh" onclick="setRes(${m.id},'a')">⚑ ${nm(m.a)}</button><button class="gh" onclick="setRes(${m.id},'b')">⚑ ${nm(m.b)}</button></div>`:''}</div>`}
+
+function v5(){const{q,r}=S.opt,P=plan(),T=stats(),cur=S.M.filter(m=>m.r===S.cur),done=cur.every(m=>m.w!=null),last=S.cur===S.rounds;
+const nx=!done?'<p class="mu">Saisissez tous les résultats du tour pour continuer. ⚑ = forfait (absent à l’appel).</p>':!last?`<button onclick="genRound();render()">Générer le tour ${S.cur+1}</button>`:P.T.length?`<h3>Matchs de départage (à 5) à jouer</h3>`+P.T.map(t=>`<div class="m"><div class="pl">${nm(t[0])}</div><span>vs</span><div class="pl r">${nm(t[1])}</div><div class="acts"><button onclick="bar(${t[0]},${t[1]},${t[0]})">${nm(t[0])} gagne</button><button onclick="bar(${t[0]},${t[1]},${t[1]})">${nm(t[1])} gagne</button></div></div>`).join(''):`<button onclick="startFin()">Lancer la phase finale</button>`;
+const hats=S.hats.map((h,hi)=>`<div class="card"><h2>Chapeau ${hi+1}</h2>${cur.filter(m=>m.h===hi).map(m=>mcard(m,1)).join('')}<table><tr><th>#</th><th>Joueur</th><th>V</th><th>D</th><th>+/−</th></tr>${P.hr[hi].map((p,i)=>`<tr class="${i<q?'q':i===q&&r?'b':''}"><td>${i+1}</td><td>${star(p)}${nm(p)}</td><td>${T[p].w}</td><td>${T[p].l}</td><td>${T[p].pf-T[p].pa}</td></tr>`).join('')}</table>${S.cur>1?`<details><summary>Tours précédents</summary>${S.M.filter(m=>m.h===hi&&m.r<S.cur).map(m=>mcard(m,0)).join('')}</details>`:''}</div>`).join('');
+return`<section class="card"><h2>Tour ${S.cur} sur ${S.rounds}</h2><p class="mu">Vert : qualifié direct${r?` · Doré : candidat aux ${r} places de meilleur ${q+1}e`:''}. Départage : ratio V/D, victoires, confrontation directe, différence de points, match à 5.</p>${nx}</section><div class="bk">${hats}</div>`}
+
+function fc(k,l){const t=teams(k),m=S.fin.m[k]||{},sd=x=>S.fin.s.indexOf(x)+1;if(t[0]==null||t[1]==null)return`<div><h3>${l}</h3><div class="m wait"><span class="mu">En attente des résultats précédents</span></div></div>`;return`<div><h3>${l}</h3><div class="m"><div class="pl ${m.w===t[0]?'win':''}">${sd(t[0])}. ${nm(t[0])}</div><div class="sc2"><input id="fa${k}" type="number" min="0" max="3" value="${m.sa??''}"><span>-</span><input id="fb${k}" type="number" min="0" max="3" value="${m.sb??''}"></div><div class="pl r ${m.w===t[1]?'win':''}">${sd(t[1])}. ${nm(t[1])}</div><div class="acts"><button onclick="setFin('${k}')">Valider</button><button class="gh" onclick="setFin('${k}','a')">⚑ ${nm(t[0])}</button><button class="gh" onclick="setFin('${k}','b')">⚑ ${nm(t[1])}</button></div></div></div>`}
+
+function v6(){const f=fw('f'),tw=fw('t'),sd=S.fin.s;let out=`<section class="card"><h2>Phase finale</h2><p class="mu">Match en 3 sets gagnants de 11 points : saisissez le nombre de sets remportés (ex. 3-1).</p></section><div class="bk"><div class="card">${['q1','q2','q3','q4'].map((k,i)=>fc(k,'Quart '+(i+1))).join('')}</div><div class="card">${fc('s1','Demi-finale 1')}${fc('s2','Demi-finale 2')}</div><div class="card">${fc('t','Match pour la 3e place')}${fc('f','Finale')}</div></div>`;if(f!=null){const p=(i,c)=>`<div class="${c}"><small>${i}</small><b>${nm([f,lose('f'),tw,lose('t')][i-1]??0)}</b></div>`;if(tw!=null){const L=['q1','q2','q3','q4'].map(lose).filter(x=>x!=null).sort((a,b)=>sd.indexOf(a)-sd.indexOf(b));const R=[f,lose('f'),tw,lose('t'),...L,...plan().rest];out+=`<section class="card"><h2>🏆 Classement final</h2><div class="pod">${p(2,'')}${p(1,'p1')}${p(3,'')}</div><table><tr><th>#</th><th>Joueur</th></tr>${R.map((x,i)=>`<tr class="${i<3?'b':''}"><td>${i+1}</td><td>${nm(x)}</td></tr>`).join('')}</table></section>`}}return out}
+
+function render(){$('#steps').innerHTML=['Participants','Format','Noms','Tirage','Poules','Finale'].map((t,i)=>`<span class="st ${i+1===S.step?'on':i+1<S.step?'ok':''}"><i>${i+1}</i>${t}</span>`).join('')+'<button class="gh sm" onclick="newT()">Nouveau tournoi</button>';$('#app').innerHTML=[0,v1,v2,v3,v4,v5,v6][S.step]()}
+render();
+</script>
+</body>
+</html>
